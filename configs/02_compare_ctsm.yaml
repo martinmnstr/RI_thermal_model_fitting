@@ -1,0 +1,24 @@
+# PyTorch vs ctsmTMB on synthetic data (server only: needs R + ctsmTMB).
+name: 02_compare_ctsm
+seed: 0
+dt: 0.25
+n_days: 28
+init_scale: 2.0
+models:
+  1R1C:
+    n_zones: 1
+    edges: [z0-amb]
+    solar: [z0]
+    params: {C_z0: 10.0, R_z0_amb: 5.0, Aw_z0: 5.0, sigma_z0: 0.1, e_z0: 0.05}
+  2R2C:
+    n_zones: 1
+    edges: [z0-h0, h0-amb]
+    solar: [z0]
+    params: {C_z0: 2.0, C_h0: 15.0, R_z0_h0: 1.0, R_h0_amb: 5.0, Aw_z0: 5.0,
+             sigma_z0: 0.1, sigma_h0: 0.05, e_z0: 0.05}
+  2zone:
+    n_zones: 2
+    edges: [z0-amb, z1-amb, z0-z1]
+    solar: [z0, z1]
+    params: {C_z0: 2.0, C_z1: 1.5, R_z0_amb: 8.0, R_z1_amb: 10.0, R_z0_z1: 2.0,
+             Aw_z0: 3.0, Aw_z1: 2.0, sigma_z0: 0.1, sigma_z1: 0.1, e_z0: 0.05, e_z1: 0.05}

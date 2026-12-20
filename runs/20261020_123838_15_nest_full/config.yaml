@@ -1,0 +1,51 @@
+name: 15_nest_full
+seed: 0
+dt: 0.25
+search_window:
+- '2019-10-01'
+- '2020-10-01'
+val_warmup_days: 2
+fit_kwargs:
+  chunk: 672
+  warmup: 192
+  max_iter: 60
+  bounds: wide
+  kstep_stride: 16
+  loss: kstep_w
+final_fit:
+  max_iter: 200
+  kstep_stride: 8
+elements_fit:
+  max_iter: 100
+  kstep_stride: 16
+elements:
+- rw
+- osc
+search:
+  max_steps: 25
+  alpha: 0.01
+  min_rel_improve: 0.01
+  val_horizon: 96
+  init: signature
+  cold_start: winner
+  floor_moves: true
+  exclude_moves:
+  - hidden
+  extra_hidden: 3
+  phys_prune_R: 1000.0
+  phys_prune_every: 3
+  phys_prune_at:
+  - start
+  screen_iter: 15
+  top_frac: 0.3
+  top_k: 3
+  criterion: val_loss
+  start: full
+  phases:
+  - forward
+variants:
+  plain: []
+  aug:
+  - four
+  - cond
+data_dir: $RCFIT_DATA/../dataset_ext/nest_umar

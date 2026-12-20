@@ -1,0 +1,122 @@
+# Run 14: augmentation (unknown inputs) inside the structure search, trial on 24 of the
+# 72 run-12 buildings (12 vent0 / 12 vent1, 4 per roo; reference = run-12 plain M trees,
+# runs/20261020_002844_12_final). Protocol as run 12 (middle way: halving top_frac 0.3 after
+# 20 screening iterations, 4 training weeks, same split). Groups, in order:
+#   aug_moves:      rw, ou, osc, four, cond offered per room as forward moves
+#   aug_start:      rw + osc for all rooms in the start model, no element moves
+#   aug_start_cond: rw, osc, cond for all rooms in the start model
+# Analysis: scripts/analyse_14_augtree.py
+name: 14_augtree
+blocks:
+- B
+seed: 0
+dt: 0.25
+n_workers: 20
+deadline_hours: 36
+guess_seconds:
+  B: 7200
+horizons:
+- 1
+- 4
+- 24
+- 96
+fit_kwargs:
+  chunk: 672
+  warmup: 192
+  max_iter: 200
+  bounds: wide
+  kstep_stride: 8
+B:
+  split:
+    train_start_doy: 316
+    train_weeks: 4
+    val_weeks: 2
+    test_weeks: 4
+    warmup_days: 2
+    late_gap_weeks: 4
+    next_season: true
+  sets:
+    aug24:
+    - age1_Use0330_setB1_masshea_size100_SoProt1_roo1_BSE2_vent0_49_rot180_wetBolz
+    - age1_Use0390_setB1_masslig_size100_SoProt0_roo1_BSE1_vent0_60_rot045_wetHoki
+    - age2_Use0753_setB1_massmid_size100_SoProt1_roo1_BSE1_vent0_57_rot180_wetHoki
+    - age3_Use0658_setB0_masshea_size100_SoProt1_roo1_BSE1_vent0_55_rot000_wetWars
+    - age2_Use0365_setB0_masshea_size120_SoProt1_roo2_BSE1_vent0_36_rot180_wetPari
+    - age3_Use0901_setB1_masslig_size100_SoProt0_roo2_BSE1_vent0_85_rot270_wetKope
+    - age1_Use0725_setB0_massmid_size100_SoProt1_roo2_BSE2_vent0_97_rot270_wetPari
+    - age3_Use0792_setB1_massmid_size100_SoProt0_roo2_BSE2_vent0_95_rot135_wetBolz
+    - age2_Use0713_setB1_massmid_size120_SoProt0_roo3_BSE1_vent0_91_rot180_wetBolz
+    - age3_Use0803_setB0_massmid_size120_SoProt0_roo3_BSE1_vent0_37_rot315_wetPari
+    - age1_Use0795_setB1_masslig_size120_SoProt1_roo3_BSE2_vent0_57_rot315_wetKope
+    - age2_Use0595_setB1_masshea_size080_SoProt0_roo3_BSE2_vent0_94_rot225_wetBolz
+    - age1_Use0668_setB1_massmid_size120_SoProt0_roo1_BSE2_vent1_53_rot090_wetBolz
+    - age3_Use0968_setB1_massmid_size120_SoProt1_roo1_BSE1_vent1_156_rot000_wetBolz
+    - age2_Use0699_setB1_masslig_size120_SoProt1_roo1_BSE2_vent1_161_rot045_wetBolz
+    - age1_Use0452_setB1_masslig_size080_SoProt0_roo1_BSE1_vent1_179_rot000_wetPari
+    - age2_Use0177_setB1_masshea_size100_SoProt0_roo2_BSE2_vent1_89_rot270_wetKope
+    - age1_Use0727_setB0_masslig_size120_SoProt0_roo2_BSE2_vent1_61_rot135_wetHoki
+    - age3_Use0883_setB1_masshea_size120_SoProt0_roo2_BSE2_vent1_156_rot315_wetKope
+    - age1_Use0141_setB1_masshea_size100_SoProt1_roo2_BSE1_vent1_138_rot045_wetWars
+    - age1_Use0727_setB0_masshea_size100_SoProt0_roo3_BSE2_vent1_64_rot090_wetBolz
+    - age1_Use0578_setB1_masshea_size080_SoProt1_roo3_BSE1_vent1_119_rot180_wetHoki
+    - age2_Use0879_setB0_massmid_size080_SoProt0_roo3_BSE2_vent1_55_rot090_wetPari
+    - age3_Use0091_setB1_masslig_size100_SoProt0_roo3_BSE2_vent1_79_rot135_wetWars
+  search:
+    max_steps: 25
+    alpha: 0.01
+    min_rel_improve: 0.01
+    val_horizon: 96
+    init: signature
+    cold_start: winner
+    floor_moves: true
+    batch: false
+    device: cpu
+    exclude_moves:
+    - hidden
+    extra_hidden: 3
+    phys_prune_R: 1000.0
+    phys_prune_every: 3
+    phys_prune_at:
+    - start
+    screen_iter: 20
+    top_frac: 0.3
+    top_k: 3
+  variants:
+    M:
+      start: full
+      phases:
+      - forward
+  candidate_max_iter: 100
+  max_tree_share: 1.0
+  trees:
+  - name: aug_moves
+    buildings: aug24
+    variant: M
+    loss: kstep_w
+    criterion: val_loss
+    search:
+      aug_moves:
+      - rw
+      - ou
+      - osc
+      - four
+      - cond
+  - name: aug_start
+    buildings: aug24
+    variant: M
+    loss: kstep_w
+    criterion: val_loss
+    search:
+      aug_start:
+      - rw
+      - osc
+  - name: aug_start_cond
+    buildings: aug24
+    variant: M
+    loss: kstep_w
+    criterion: val_loss
+    search:
+      aug_start:
+      - rw
+      - osc
+      - cond

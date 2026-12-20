@@ -1,0 +1,47 @@
+name: 29_leprince
+seed: 0
+dt: 0.25
+houses:
+- blg_1
+- blg_2
+- blg_3
+test_days: 14
+val_days: 7
+warmup_days: 2
+horizons:
+- 1
+- 4
+- 24
+- 96
+fit_kwargs:
+  chunk: 672
+  warmup: 192
+  max_iter: 200
+  bounds: wide
+  kstep_stride: 8
+candidate_max_iter: 100
+search:
+  max_steps: 25
+  alpha: 0.01
+  min_rel_improve: 0.01
+  val_horizon: 96
+  init: signature
+  cold_start: winner
+  floor_moves: true
+  batch: false
+  device: cpu
+  exclude_moves:
+  - hidden
+  extra_hidden: 3
+  phys_prune_R: 1000.0
+  phys_prune_every: 3
+  phys_prune_at:
+  - start
+  screen_iter: 20
+  top_frac: 0.3
+  top_k: 3
+variants:
+  plain: []
+  aug:
+  - four
+  - cond

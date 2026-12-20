@@ -1,0 +1,13 @@
+name: 25k_season_struct
+n_per_vent: 0
+both: true
+end_day:
+  winter: 408
+  spring: 133
+  summer: 224
+  autumn: 344
+test_day:
+  winter: 787
+  spring: 512
+  summer: 603
+  autumn: 723

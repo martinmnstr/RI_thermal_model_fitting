@@ -1,0 +1,67 @@
+# Night run 12 (2026-10-20, notes/13): the run 09 protocol (middle way, halving 20 it,
+# 4 weeks) with the Qd fix (notes/12) on all 216 sample buildings sA-sL (runs 09/10 had the
+# bug). Final structures are refitted on one year afterwards (explore_12_yearfit.py).
+# Run from a checkout with the fix: run_06_overnight.py configs/12_final.yaml --workers 50
+name: 12_final
+blocks: [B]
+seed: 0
+dt: 0.25
+n_workers: 50
+deadline_hours: 36
+guess_seconds: {B: 3600}
+horizons: [1, 4, 24, 96]
+fit_kwargs: {chunk: 672, warmup: 192, max_iter: 200, bounds: wide, kstep_stride: 8}
+
+B:
+  # 4 training weeks ending where run 07/08's 8 weeks ended: same validation and test windows
+  split: {train_start_doy: 316, train_weeks: 4, val_weeks: 2, test_weeks: 4, warmup_days: 2,
+          late_gap_weeks: 4, next_season: true}
+  sets:                    # the 8 buildings of runs 07/08 (for the halving check)
+    check8: [age1_Use0870_setB1_masshea_size120_SoProt1_roo1_BSE1_vent1_161_rot270_wetWars,
+             age2_Use0349_setB1_masshea_size120_SoProt0_roo1_BSE2_vent1_169_rot090_wetBolz,
+             age1_Use0271_setB0_masslig_size120_SoProt0_roo1_BSE1_vent0_116_rot135_wetHoki,
+             age1_Use0131_setB0_massmid_size100_SoProt0_roo1_BSE2_vent1_149_rot000_wetBolz,
+             age3_Use0089_setB1_masslig_size100_SoProt1_roo3_BSE1_vent1_126_rot315_wetPari,
+             age3_Use0412_setB1_massmid_size080_SoProt1_roo2_BSE2_vent0_80_rot180_wetHoki,
+             age1_Use1001_setB0_masshea_size100_SoProt0_roo3_BSE1_vent1_155_rot000_wetReal_raw,
+             age1_Use1002_setB0_masshea_size100_SoProt0_roo3_BSE2_vent1_155_rot000_wetReal_raw]
+  samples:                 # one sim per age x mass x ventilation cell (18) per sample
+    sA: {per: [age, mass, vent], n: 1, seed: 21, exclude: [check8]}
+    sB: {per: [age, mass, vent], n: 1, seed: 23, exclude: [check8, sA]}
+    sC: {per: [age, mass, vent], n: 1, seed: 24, exclude: [check8, sA, sB]}
+    sD: {per: [age, mass, vent], n: 1, seed: 25, exclude: [check8, sA, sB, sC]}
+    sE: {per: [age, mass, vent], n: 1, seed: 26, exclude: [check8, sA, sB, sC, sD]}
+    sF: {per: [age, mass, vent], n: 1, seed: 27, exclude: [check8, sA, sB, sC, sD, sE]}
+    sG: {per: [age, mass, vent], n: 1, seed: 28, exclude: [check8, sA, sB, sC, sD, sE, sF]}
+    sH: {per: [age, mass, vent], n: 1, seed: 29, exclude: [check8, sA, sB, sC, sD, sE, sF, sG]}
+    sI: {per: [age, mass, vent], n: 1, seed: 30, exclude: [check8, sA, sB, sC, sD, sE, sF, sG, sH]}
+    sJ: {per: [age, mass, vent], n: 1, seed: 31, exclude: [check8, sA, sB, sC, sD, sE, sF, sG, sH, sI]}
+    sK: {per: [age, mass, vent], n: 1, seed: 32, exclude: [check8, sA, sB, sC, sD, sE, sF, sG, sH, sI, sJ]}
+    sL: {per: [age, mass, vent], n: 1, seed: 33, exclude: [check8, sA, sB, sC, sD, sE, sF, sG, sH, sI, sJ, sK]}
+  # middle way: full start, dead edges (R > 1000 K/kW) dropped after the first fit and after
+  # every 3rd accepted forward step (one refit, kept if val. loss <= +1%), no end prune;
+  # no "hidden on X" move; up to rooms + 3 hidden nodes; successive halving: every
+  # candidate 20 iterations, the best 30% (at least 3) by training loss continue (100 more)
+  search: {max_steps: 25, alpha: 0.01, min_rel_improve: 0.01, val_horizon: 96,
+           init: signature, cold_start: winner, floor_moves: true, batch: false, device: cpu,
+           exclude_moves: [hidden], extra_hidden: 3, phys_prune_R: 1000.0,
+           phys_prune_every: 3, phys_prune_at: [start], screen_iter: 20, top_frac: 0.3,
+           top_k: 3}
+  variants:
+    M: {start: full, phases: [forward]}
+    B1: {start: full, phases: [prune, forward]}
+  candidate_max_iter: 100
+  max_tree_share: 1.0
+  trees:
+    - {name: fin_a, buildings: sA, variant: M, loss: kstep_w, criterion: val_loss}
+    - {name: fin_b, buildings: sB, variant: M, loss: kstep_w, criterion: val_loss}
+    - {name: fin_c, buildings: sC, variant: M, loss: kstep_w, criterion: val_loss}
+    - {name: fin_d, buildings: sD, variant: M, loss: kstep_w, criterion: val_loss}
+    - {name: fin_e, buildings: sE, variant: M, loss: kstep_w, criterion: val_loss}
+    - {name: fin_f, buildings: sF, variant: M, loss: kstep_w, criterion: val_loss}
+    - {name: fin_g, buildings: sG, variant: M, loss: kstep_w, criterion: val_loss}
+    - {name: fin_h, buildings: sH, variant: M, loss: kstep_w, criterion: val_loss}
+    - {name: fin_i, buildings: sI, variant: M, loss: kstep_w, criterion: val_loss}
+    - {name: fin_j, buildings: sJ, variant: M, loss: kstep_w, criterion: val_loss}
+    - {name: fin_k, buildings: sK, variant: M, loss: kstep_w, criterion: val_loss}
+    - {name: fin_l, buildings: sL, variant: M, loss: kstep_w, criterion: val_loss}

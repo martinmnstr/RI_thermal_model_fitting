@@ -1,0 +1,167 @@
+# 22k: redo of F2.1 (fitting loss on fixed, a-priori models S1, S2, S3, M1, M2; run 06 block A, before the Qd fix)
+# on the final code and training window (4 weeks from day 316), 2 sims per (age, mass, wet) cell + the real houses,
+# losses nll / kstep / kstep_w. Fixed structures: no criterion has selected them, so the comparison is fair.
+name: 22k_fixedmodels
+blocks:
+- A
+seed: 0
+dt: 0.25
+n_workers: 12
+deadline_hours: 24
+guess_seconds:
+  A: 40
+  B: 5400
+  C: 30
+horizons:
+- 1
+- 4
+- 24
+- 96
+fit_kwargs:
+  chunk: 672
+  warmup: 192
+  max_iter: 200
+  bounds: wide
+  kstep_stride: 8
+models:
+  S1:
+    zones: house
+    edges:
+    - z0-amb
+    solar:
+    - z0
+  S2:
+    zones: house
+    edges:
+    - z0-h0
+    - h0-amb
+    solar:
+    - z0
+  S3:
+    zones: house
+    edges:
+    - z0-amb
+    - z0-h0
+    solar:
+    - z0
+    heat:
+      z0: h0
+  M1:
+    zones: rooms
+    start: independent
+  M2:
+    zones: rooms
+    start: full
+A:
+  buildings:
+    per:
+    - age
+    - mass
+    - wet
+    n: 2
+    seed: 11
+    real: true
+  models:
+  - S1
+  - S2
+  - S3
+  - M1
+  - M2
+  losses:
+  - nll
+  - kstep
+  - kstep_w
+  split:
+    train_start_doy: 316
+    train_weeks: 4
+    test_weeks: 4
+    warmup_days: 2
+    next_season: true
+B:
+  split:
+    train_start_doy: 288
+    train_weeks: 8
+    val_weeks: 2
+    test_weeks: 4
+    warmup_days: 2
+  core:
+    per:
+    - age
+    - mass
+    n: 1
+    seed: 2
+    n_sims: 6
+    real: true
+  extra:
+    per:
+    - age
+    - mass
+    n: 2
+    seed: 3
+    n_sims: 16
+  search:
+    max_steps: 25
+    alpha: 0.01
+    min_rel_improve: 0.01
+    val_horizon: 96
+    init: signature
+    cold_start: winner
+    floor_moves: true
+  variants:
+    B1:
+      start: full
+      phases:
+      - prune
+      - forward
+    B2:
+      start: independent
+      phases:
+      - forward
+  candidate_max_iter: 100
+  max_tree_share: 0.75
+  trees:
+  - buildings: core
+    variant: B1
+    loss: kstep_w
+    criterion: val_loss
+  - buildings: core
+    variant: B2
+    loss: kstep_w
+    criterion: val_loss
+  - buildings: core
+    variant: B1
+    loss: nll
+    criterion: lr
+  - buildings: core
+    variant: B2
+    loss: nll
+    criterion: lr
+  - buildings: extra
+    variant: B1
+    loss: kstep_w
+    criterion: val_loss
+C:
+  buildings:
+    per:
+    - age
+    - mass
+    n: 1
+    seed: 4
+    extra_random: 3
+  models:
+  - S1
+  - S3
+  - M2
+  losses:
+  - nll
+  - kstep_w
+  train_weeks:
+  - 2
+  - 4
+  - 8
+  - 16
+  - 52
+  split:
+    test_start_doy: 35
+    test_weeks: 4
+    warmup_days: 2

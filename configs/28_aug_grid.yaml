@@ -1,0 +1,33 @@
+# Element grid on fixed structures (owner 2026-12-03, notes/25l): every element alone and in
+# combination, with and without the UA / solar prior, refitted on the plain run-12 structures of
+# the 24 aug24 buildings; g_base is the common reference. Same fit code as 22_ideas / 27.
+# Run: python scripts/explore_22_ideas.py configs/28_aug_grid.yaml --only g_ --procs 24
+name: 28_aug_grid
+seed: 0
+fixed:
+  run12: runs/20261020_002844_12_final
+  buildings:
+  - age1_Use0330_setB1_masshea_size100_SoProt1_roo1_BSE2_vent0_49_rot180_wetBolz
+  - age1_Use0390_setB1_masslig_size100_SoProt0_roo1_BSE1_vent0_60_rot045_wetHoki
+  - age2_Use0753_setB1_massmid_size100_SoProt1_roo1_BSE1_vent0_57_rot180_wetHoki
+  - age3_Use0658_setB0_masshea_size100_SoProt1_roo1_BSE1_vent0_55_rot000_wetWars
+  - age2_Use0365_setB0_masshea_size120_SoProt1_roo2_BSE1_vent0_36_rot180_wetPari
+  - age3_Use0901_setB1_masslig_size100_SoProt0_roo2_BSE1_vent0_85_rot270_wetKope
+  - age1_Use0725_setB0_massmid_size100_SoProt1_roo2_BSE2_vent0_97_rot270_wetPari
+  - age3_Use0792_setB1_massmid_size100_SoProt0_roo2_BSE2_vent0_95_rot135_wetBolz
+  - age2_Use0713_setB1_massmid_size120_SoProt0_roo3_BSE1_vent0_91_rot180_wetBolz
+  - age3_Use0803_setB0_massmid_size120_SoProt0_roo3_BSE1_vent0_37_rot315_wetPari
+  - age1_Use0795_setB1_masslig_size120_SoProt1_roo3_BSE2_vent0_57_rot315_wetKope
+  - age2_Use0595_setB1_masshea_size080_SoProt0_roo3_BSE2_vent0_94_rot225_wetBolz
+  - age1_Use0668_setB1_massmid_size120_SoProt0_roo1_BSE2_vent1_53_rot090_wetBolz
+  - age3_Use0968_setB1_massmid_size120_SoProt1_roo1_BSE1_vent1_156_rot000_wetBolz
+  - age2_Use0699_setB1_masslig_size120_SoProt1_roo1_BSE2_vent1_161_rot045_wetBolz
+  - age1_Use0452_setB1_masslig_size080_SoProt0_roo1_BSE1_vent1_179_rot000_wetPari
+  - age2_Use0177_setB1_masshea_size100_SoProt0_roo2_BSE2_vent1_89_rot270_wetKope
+  - age1_Use0727_setB0_masslig_size120_SoProt0_roo2_BSE2_vent1_61_rot135_wetHoki
+  - age3_Use0883_setB1_masshea_size120_SoProt0_roo2_BSE2_vent1_156_rot315_wetKope
+  - age1_Use0141_setB1_masshea_size100_SoProt1_roo2_BSE1_vent1_138_rot045_wetWars
+  - age1_Use0727_setB0_masshea_size100_SoProt0_roo3_BSE2_vent1_64_rot090_wetBolz
+  - age1_Use0578_setB1_masshea_size080_SoProt1_roo3_BSE1_vent1_119_rot180_wetHoki
+  - age2_Use0879_setB0_massmid_size080_SoProt0_roo3_BSE2_vent1_55_rot090_wetPari
+  - age3_Use0091_setB1_masslig_size100_SoProt0_roo3_BSE2_vent1_79_rot135_wetWars

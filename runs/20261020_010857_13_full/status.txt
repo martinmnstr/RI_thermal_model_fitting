@@ -1,0 +1,19 @@
+06:14  elapsed 21.88 h, estimated left 0.0 h (finish ~06:14), 1 workers, 1 jobs running
+  check8:    7/   8 [#################   ] running 1, errors 0, mean 33.5 min/job
+  fin_e:   18/  18 [####################] running 0, errors 0, mean 49.9 min/job
+  fin_f:   18/  18 [####################] running 0, errors 0, mean 82.7 min/job
+  fin_g:   18/  18 [####################] running 0, errors 0, mean 105.8 min/job
+  fin_h:   18/  18 [####################] running 0, errors 0, mean 53.2 min/job
+  fin_i:   18/  18 [####################] running 0, errors 0, mean 79.3 min/job
+  fin_j:   18/  18 [####################] running 0, errors 0, mean 47.8 min/job
+  fin_k:   18/  18 [####################] running 0, errors 0, mean 79.9 min/job
+  fin_l:   18/  18 [####################] running 0, errors 0, mean 72.6 min/job
+  rest_01:  100/ 100 [####################] running 0, errors 0, mean 101.7 min/job
+  rest_02:  100/ 100 [####################] running 0, errors 0, mean 83.9 min/job
+  rest_03:  100/ 100 [####################] running 0, errors 0, mean 62.6 min/job
+  rest_04:  100/ 100 [####################] running 0, errors 0, mean 55.3 min/job
+  rest_05:  100/ 100 [####################] running 0, errors 0, mean 68.8 min/job
+  rest_06:  100/ 100 [####################] running 0, errors 0, mean 67.6 min/job
+  rest_07:  100/ 100 [####################] running 0, errors 0, mean 50.4 min/job
+  rest_08:   36/  36 [####################] running 0, errors 0, mean 52.4 min/job
+    tree B_check8_kstep_w_age1_Use1001_setB0_masshea_size100_SoProt0_roo3_BSE1_: 22 steps, 461 min
